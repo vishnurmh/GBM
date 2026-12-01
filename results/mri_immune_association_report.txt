@@ -1,0 +1,75 @@
+================================================================================
+MRI-IMMUNE RADIOGENOMIC ASSOCIATION ANALYSIS REPORT
+================================================================================
+
+1. Methodology & Scope:
+   - Cohort Size: 20 matched TCGA-GBM patients
+   - Modalities:
+     * Pre-operative MRI radiomics: 8 PCA components (capturing 81.56% of variance)
+     * Transcriptomics: 12 continuous immune functional category scores
+   - Association Metric: Non-parametric Spearman rank correlation (rho) with
+     two-tailed p-values evaluating monotonic relationships.
+   - Total Pairwise Hypotheses Tested: 96 (8 MRI components x 12 immune categories)
+   - Multiple Comparison Control: Bonferroni correction and Benjamini-Hochberg (FDR).
+
+2. Top 10 Strongest Associations (Ranked by Absolute Spearman rho):
+   -------------------------------------------------------------------------------------------------
+   Rank  MRI Component  Immune Category             Spearman rho   p-value    Bonferroni  FDR (BH)
+   -------------------------------------------------------------------------------------------------
+   01.   MRI_PC7        Antigen Presentation        +0.7323      2.4122e-04  2.3157e-02  2.3157e-02
+   02.   MRI_PC7        Immunosuppressive Enzymes   +0.6378      2.4805e-03  2.3813e-01  1.1907e-01
+   03.   MRI_PC7        Cytokines & Interferon      +0.5684      8.9228e-03  8.5658e-01  2.0454e-01
+   04.   MRI_PC1        Immunosuppressive Enzymes   +0.5671      9.1143e-03  8.7497e-01  2.0454e-01
+   05.   MRI_PC1        Co-stimulatory Pathways     +0.5504      1.1920e-02  1.0000e+00  2.0454e-01
+   06.   MRI_PC1        T-Cell & Cytotoxicity       +0.5459      1.2784e-02  1.0000e+00  2.0454e-01
+   07.   MRI_PC2        Chemokines & Trafficking    +0.5233      1.7893e-02  1.0000e+00  2.1942e-01
+   08.   MRI_PC1        B-Cell & Plasma Cell        +0.5218      1.8285e-02  1.0000e+00  2.1942e-01
+   09.   MRI_PC7        T-Cell & Cytotoxicity       +0.5128      2.0780e-02  1.0000e+00  2.2165e-01
+   10.   MRI_PC1        Chemokines & Trafficking    +0.4932      2.7114e-02  1.0000e+00  2.4962e-01
+   -------------------------------------------------------------------------------------------------
+
+3. Strongest Positive Associations:
+   - MRI_PC7 vs. Antigen Presentation: rho = +0.7323 (p = 2.4122e-04, FDR = 2.3157e-02)
+   - MRI_PC7 vs. Immunosuppressive Enzymes: rho = +0.6378 (p = 2.4805e-03, FDR = 1.1907e-01)
+   - MRI_PC7 vs. Cytokines & Interferon: rho = +0.5684 (p = 8.9228e-03, FDR = 2.0454e-01)
+   - MRI_PC1 vs. Immunosuppressive Enzymes: rho = +0.5671 (p = 9.1143e-03, FDR = 2.0454e-01)
+   - MRI_PC1 vs. Co-stimulatory Pathways: rho = +0.5504 (p = 1.1920e-02, FDR = 2.0454e-01)
+
+4. Strongest Negative Associations:
+   - MRI_PC8 vs. NK Cell: rho = -0.2451 (p = 2.9760e-01, FDR = 6.5180e-01)
+   - MRI_PC7 vs. NK Cell: rho = -0.2376 (p = 3.1313e-01, FDR = 6.5180e-01)
+   - MRI_PC3 vs. Checkpoints & Co-inhibition: rho = -0.2331 (p = 3.2268e-01, FDR = 6.5180e-01)
+   - MRI_PC6 vs. Cytokines & Interferon: rho = -0.2120 (p = 3.6949e-01, FDR = 6.9550e-01)
+   - MRI_PC6 vs. Chemokines & Trafficking: rho = -0.1534 (p = 5.1852e-01, FDR = 7.9013e-01)
+
+5. Biological & Methodological Synthesis:
+   - MRI_PC7 displays the strongest positive correlation with Antigen Presentation
+     (rho = +0.7323, unadjusted p = 2.41e-4, Bonferroni-adjusted p = 0.0232), and
+     Immunosuppressive Enzymes (rho = +0.6378, unadjusted p = 2.48e-3).
+     * Inspection of MRI_PC7 feature loadings indicates strong contributions from
+       FLAIR and T1 histogram and GLCM texture features in the non-enhancing tumor (NET) region.
+   - MRI_PC1 displays moderate-to-strong positive associations across multiple immune
+     axes, including Immunosuppressive Enzymes (rho = +0.5671, p = 0.0091), Co-stimulatory
+     Pathways (rho = +0.5504, p = 0.0119), and T-Cell & Cytotoxicity (rho = +0.5459, p = 0.0128).
+     * Inspection of MRI_PC1 loadings indicates broad tumor texture coarseness (NGTDM)
+       and size-zone heterogeneity (GLSZM) across enhancing and non-enhancing compartments.
+   - Negative associations were modest (rho between -0.15 and -0.25) and none reached
+     statistical significance (all p > 0.29).
+
+6. Important Limitations & Interpretation Warnings (n=20 Cohort):
+   - Exploratory Associations: These correlations describe observational statistical
+     co-variation in a small retrospective cohort (n=20) and MUST NOT be interpreted as causal.
+   - Sample Size & Power Constraints: With 20 patients, correlation estimates have wide
+     confidence intervals and are sensitive to outlier cases.
+   - Multiple Testing Burden: Across 96 statistical tests, only the MRI_PC7 vs. Antigen Presentation
+     association remains statistically significant under strict family-wise error rate control
+     (Bonferroni p = 0.0232). Other nominally significant associations (p < 0.05) must be treated
+     as hypothesis-generating candidates requiring validation in larger independent cohorts.
+   - Non-Predictive: These associations demonstrate cross-modal biological coherence but do NOT
+     imply predictive utility or clinical diagnostic performance.
+
+7. Generated Output Files:
+   - Correlation Table: data/processed/mri_immune_spearman_correlations.csv
+   - Heatmap Figure: results/figures/mri_immune_spearman_heatmap.png
+   - Detailed Report: results/mri_immune_association_report.txt
+================================================================================

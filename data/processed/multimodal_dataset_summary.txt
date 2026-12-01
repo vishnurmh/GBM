@@ -1,0 +1,84 @@
+================================================================================
+TCGA-GBM MULTIMODAL INTEGRATED DATASET SUMMARY
+================================================================================
+
+1. Cohort Overview:
+   - Final number of patients: 20
+   - Inclusion criteria: Presence across all three modalities (Pre-operative MRI Radiomics,
+     HiSeqV2 RNA-seq Immune-Gene Expression, and Clinical Survival endpoints).
+   - Patient ID format: Normalized TCGA participant barcode (TCGA-XX-XXXX).
+
+2. Modalities & Feature Breakdown:
+   - Patient Identifier: 1 column ('patient_id')
+   - Survival variables: 2 variables ('OS', 'OS.time')
+     * OS: Overall Survival event indicator (1 = deceased, 0 = censored/alive)
+     * OS.time: Overall Survival duration (in days)
+   - Immune-gene expression features: 124 genes
+     * Source: TCGA RNA-seq (HiSeqV2, log2(RSEM + 1) normalized)
+     * Curated from ImmPort, TCGA Pan-Cancer Immune Landscape, and NanoString IO 360 panels.
+   - MRI radiomics features: 724 quantitative features
+     * Source: BraTS Pre-operative TCGA-GBM NIfTI-derived radiomic features (GLISTR / PyRadiomics).
+     * Includes volumetric, intensity, morphologic, texture (GLCM, GLRLM, GLSZM, GLDM, NGTDM),
+       and tumor growth model (TGM) features.
+     * Note: Scan timestamp ('Date') was excluded from numeric features.
+   - Total columns in dataset: 851
+
+3. Data Integrity & Missing Value Analysis:
+   - Total missing values in dataset: 376
+   - Missing values in patient_id: 0
+   - Missing values in survival variables: 0
+   - Missing values in immune-gene expression: 0
+   - Missing values in MRI radiomics: 376
+   - Missing feature details:
+     * Missing values are restricted to 20 higher-order Tumor Growth Model (TGM) features:
+       - TGM_Cog_X_2: 15 / 20 missing
+       - TGM_Cog_Y_2: 15 / 20 missing
+       - TGM_Cog_Z_2: 15 / 20 missing
+       - TGM_T_2: 15 / 20 missing
+       - TGM_Cog_X_3: 19 / 20 missing
+       - TGM_Cog_Y_3: 19 / 20 missing
+       - TGM_Cog_Z_3: 19 / 20 missing
+       - TGM_T_3: 19 / 20 missing
+       - TGM_Cog_X_4: 20 / 20 missing
+       - TGM_Cog_Y_4: 20 / 20 missing
+       - TGM_Cog_Z_4: 20 / 20 missing
+       - TGM_T_4: 20 / 20 missing
+       - TGM_Cog_X_5: 20 / 20 missing
+       - TGM_Cog_Y_5: 20 / 20 missing
+       - TGM_Cog_Z_5: 20 / 20 missing
+       - TGM_T_5: 20 / 20 missing
+       - TGM_Cog_X_6: 20 / 20 missing
+       - TGM_Cog_Y_6: 20 / 20 missing
+       - TGM_Cog_Z_6: 20 / 20 missing
+       - TGM_T_6: 20 / 20 missing
+     * Rationale: Multi-focal/higher-order TGM components are only computed
+       when secondary tumor compartments exist.
+
+4. Patient List (N=20):
+   [01] TCGA-02-0047 (OS: 1, OS.time: 448 days)
+   [02] TCGA-06-0130 (OS: 1, OS.time: 394 days)
+   [03] TCGA-06-0138 (OS: 1, OS.time: 737 days)
+   [04] TCGA-06-0158 (OS: 1, OS.time: 329 days)
+   [05] TCGA-06-0184 (OS: 1, OS.time: 2126 days)
+   [06] TCGA-06-0187 (OS: 1, OS.time: 828 days)
+   [07] TCGA-06-0190 (OS: 1, OS.time: 317 days)
+   [08] TCGA-06-0238 (OS: 1, OS.time: 405 days)
+   [09] TCGA-06-0644 (OS: 1, OS.time: 384 days)
+   [10] TCGA-06-0646 (OS: 1, OS.time: 175 days)
+   [11] TCGA-06-2570 (OS: 0, OS.time: 958 days)
+   [12] TCGA-06-5408 (OS: 1, OS.time: 357 days)
+   [13] TCGA-06-5413 (OS: 0, OS.time: 268 days)
+   [14] TCGA-06-5417 (OS: 0, OS.time: 155 days)
+   [15] TCGA-12-0616 (OS: 1, OS.time: 448 days)
+   [16] TCGA-12-3650 (OS: 1, OS.time: 333 days)
+   [17] TCGA-14-1825 (OS: 1, OS.time: 232 days)
+   [18] TCGA-19-2624 (OS: 1, OS.time: 5 days)
+   [19] TCGA-19-5960 (OS: 1, OS.time: 455 days)
+   [20] TCGA-76-4932 (OS: 1, OS.time: 1458 days)
+
+5. File Locations:
+   - Merged Multimodal Dataset: data/processed/multimodal_dataset.csv
+   - Selected Immune Genes: data/processed/selected_immune_genes.csv
+   - Matched Patient IDs: data/processed/matched_patient_ids.csv
+   - Dataset Summary: data/processed/multimodal_dataset_summary.txt
+================================================================================

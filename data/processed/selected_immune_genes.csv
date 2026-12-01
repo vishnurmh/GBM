@@ -1,0 +1,125 @@
+symbol,category,description,source
+B2M,Antigen Presentation,Beta-2-microglobulin (MHC-I invariant chain),ImmPort / TCGA Immune Landscape
+CIITA,Antigen Presentation,Class II major histocompatibility complex transactivator,ImmPort / TCGA Immune Landscape
+HLA-A,Antigen Presentation,"Major histocompatibility complex class I, A",ImmPort / TCGA Immune Landscape
+HLA-B,Antigen Presentation,"Major histocompatibility complex class I, B",ImmPort / TCGA Immune Landscape
+HLA-C,Antigen Presentation,"Major histocompatibility complex class I, C",ImmPort / TCGA Immune Landscape
+HLA-DPA1,Antigen Presentation,"Major histocompatibility complex class II, DP alpha 1",ImmPort / TCGA Immune Landscape
+HLA-DPB1,Antigen Presentation,"Major histocompatibility complex class II, DP beta 1",ImmPort / TCGA Immune Landscape
+HLA-DQA1,Antigen Presentation,"Major histocompatibility complex class II, DQ alpha 1",ImmPort / TCGA Immune Landscape
+HLA-DQB1,Antigen Presentation,"Major histocompatibility complex class II, DQ beta 1",ImmPort / TCGA Immune Landscape
+HLA-DRA,Antigen Presentation,"Major histocompatibility complex class II, DR alpha",ImmPort / TCGA Immune Landscape
+HLA-DRB1,Antigen Presentation,"Major histocompatibility complex class II, DR beta 1",ImmPort / TCGA Immune Landscape
+TAP1,Antigen Presentation,"Transporter 1, ATP binding cassette subfamily B member",ImmPort / TCGA Immune Landscape
+TAP2,Antigen Presentation,"Transporter 2, ATP binding cassette subfamily B member",ImmPort / TCGA Immune Landscape
+TAPBP,Antigen Presentation,TAP binding protein (tapasin),ImmPort / TCGA Immune Landscape
+CD19,B-Cell & Plasma Cell,B-lymphocyte surface antigen B4,ImmPort / TCGA Immune Landscape
+CD79A,B-Cell & Plasma Cell,B-cell antigen receptor complex-associated protein alpha,ImmPort / TCGA Immune Landscape
+CD79B,B-Cell & Plasma Cell,B-cell antigen receptor complex-associated protein beta,ImmPort / TCGA Immune Landscape
+MS4A1,B-Cell & Plasma Cell,Membrane spanning 4-domains A1 (CD20),ImmPort / TCGA Immune Landscape
+SDC1,B-Cell & Plasma Cell,"Syndecan 1 (CD138, plasma cell marker)",ImmPort / TCGA Immune Landscape
+BTLA,Checkpoints & Co-inhibition,B and T lymphocyte associated,ImmPort / NanoString IO360
+CD274,Checkpoints & Co-inhibition,PD-L1; primary checkpoint ligand,ImmPort / NanoString IO360
+CD276,Checkpoints & Co-inhibition,B7-H3 checkpoint molecule,ImmPort / NanoString IO360
+CTLA4,Checkpoints & Co-inhibition,Cytotoxic T-lymphocyte associated protein 4,ImmPort / NanoString IO360
+HAVCR2,Checkpoints & Co-inhibition,TIM-3; T-cell immunoglobulin and mucin domain 3,ImmPort / NanoString IO360
+LAG3,Checkpoints & Co-inhibition,Lymphocyte activating 3,ImmPort / NanoString IO360
+PDCD1,Checkpoints & Co-inhibition,PD-1; primary checkpoint receptor,ImmPort / NanoString IO360
+PDCD1LG2,Checkpoints & Co-inhibition,PD-L2; checkpoint ligand,ImmPort / NanoString IO360
+TIGIT,Checkpoints & Co-inhibition,T-cell immunoreceptor with Ig and ITIM domains,ImmPort / NanoString IO360
+VTCN1,Checkpoints & Co-inhibition,B7-H4 immune checkpoint molecule,ImmPort / NanoString IO360
+CCL2,Chemokines & Trafficking,C-C motif chemokine ligand 2 (MCP-1),ImmPort / Chemokines
+CCL3,Chemokines & Trafficking,C-C motif chemokine ligand 3 (MIP-1a),ImmPort / Chemokines
+CCL4,Chemokines & Trafficking,C-C motif chemokine ligand 4 (MIP-1b),ImmPort / Chemokines
+CCL5,Chemokines & Trafficking,C-C motif chemokine ligand 5 (RANTES),ImmPort / Chemokines
+CCR2,Chemokines & Trafficking,C-C motif chemokine receptor 2,ImmPort / Chemokines
+CCR5,Chemokines & Trafficking,C-C motif chemokine receptor 5,ImmPort / Chemokines
+CCR7,Chemokines & Trafficking,C-C motif chemokine receptor 7,ImmPort / Chemokines
+CX3CL1,Chemokines & Trafficking,C-X3-C motif chemokine ligand 1 (Fractalkine),ImmPort / Chemokines
+CX3CR1,Chemokines & Trafficking,C-X3-C motif chemokine receptor 1,ImmPort / Chemokines
+CXCL10,Chemokines & Trafficking,C-X-C motif chemokine ligand 10 (IP-10),ImmPort / Chemokines
+CXCL11,Chemokines & Trafficking,C-X-C motif chemokine ligand 11 (I-TAC),ImmPort / Chemokines
+CXCL12,Chemokines & Trafficking,C-X-C motif chemokine ligand 12 (SDF-1),ImmPort / Chemokines
+CXCL9,Chemokines & Trafficking,C-X-C motif chemokine ligand 9 (MIG),ImmPort / Chemokines
+CXCR3,Chemokines & Trafficking,C-X-C motif chemokine receptor 3,ImmPort / Chemokines
+CXCR4,Chemokines & Trafficking,C-X-C motif chemokine receptor 4,ImmPort / Chemokines
+CD28,Co-stimulatory Pathways,T-cell co-stimulatory receptor,ImmPort / NanoString IO360
+CD40,Co-stimulatory Pathways,TNF-receptor superfamily member 5,ImmPort / NanoString IO360
+CD40LG,Co-stimulatory Pathways,CD40 ligand,ImmPort / NanoString IO360
+ICOS,Co-stimulatory Pathways,Inducible T-cell costimulator,ImmPort / NanoString IO360
+ICOSLG,Co-stimulatory Pathways,ICOS ligand,ImmPort / NanoString IO360
+TNFRSF18,Co-stimulatory Pathways,GITR receptor,ImmPort / NanoString IO360
+TNFRSF4,Co-stimulatory Pathways,OX40 receptor,ImmPort / NanoString IO360
+TNFRSF9,Co-stimulatory Pathways,4-1BB receptor,ImmPort / NanoString IO360
+TNFSF18,Co-stimulatory Pathways,GITR ligand,ImmPort / NanoString IO360
+TNFSF4,Co-stimulatory Pathways,OX40 ligand,ImmPort / NanoString IO360
+TNFSF9,Co-stimulatory Pathways,4-1BB ligand,ImmPort / NanoString IO360
+IL12A,Cytokines & Interferon,Interleukin 12 subunit alpha,ImmPort / Cytokines
+IL12B,Cytokines & Interferon,Interleukin 12 subunit beta,ImmPort / Cytokines
+IL15,Cytokines & Interferon,Interleukin 15,ImmPort / Cytokines
+IL18,Cytokines & Interferon,Interleukin 18,ImmPort / Cytokines
+IL1A,Cytokines & Interferon,Interleukin 1 alpha,ImmPort / Cytokines
+IL1B,Cytokines & Interferon,Interleukin 1 beta,ImmPort / Cytokines
+IL2,Cytokines & Interferon,Interleukin 2,ImmPort / Cytokines
+IL6,Cytokines & Interferon,Interleukin 6,ImmPort / Cytokines
+IRF1,Cytokines & Interferon,Interferon regulatory factor 1,ImmPort / Cytokines
+IRF7,Cytokines & Interferon,Interferon regulatory factor 7,ImmPort / Cytokines
+ISG15,Cytokines & Interferon,ISG15 ubiquitin like modifier,ImmPort / Cytokines
+MX1,Cytokines & Interferon,MX dynamin like GTPase 1,ImmPort / Cytokines
+OAS1,Cytokines & Interferon,2-prime-5-prime-oligoadenylate synthetase 1,ImmPort / Cytokines
+STAT1,Cytokines & Interferon,Signal transducer and activator of transcription 1,ImmPort / Cytokines
+STAT3,Cytokines & Interferon,Signal transducer and activator of transcription 3,ImmPort / Cytokines
+TNF,Cytokines & Interferon,Tumor necrosis factor alpha,ImmPort / Cytokines
+BATF3,Dendritic Cell,Basic leucine zipper ATF-like transcription factor 3,ImmPort / TCGA Immune Landscape
+CD1C,Dendritic Cell,CD1c molecule (cDC2 marker),ImmPort / TCGA Immune Landscape
+CLEC9A,Dendritic Cell,C-type lectin domain family 9 member A (cDC1 marker),ImmPort / TCGA Immune Landscape
+ITGAX,Dendritic Cell,Integrin subunit alpha X (CD11c),ImmPort / TCGA Immune Landscape
+LAMP3,Dendritic Cell,Lysosomal associated membrane protein 3 (mature DC),ImmPort / TCGA Immune Landscape
+XCR1,Dendritic Cell,X-C motif chemokine receptor 1 (cDC1 specific),ImmPort / TCGA Immune Landscape
+IDO1,Immunosuppressive Enzymes,"Indoleamine 2,3-dioxygenase 1",ImmPort / NanoString IO360
+IDO2,Immunosuppressive Enzymes,"Indoleamine 2,3-dioxygenase 2",ImmPort / NanoString IO360
+AIF1,Myeloid & Macrophage,Allograft inflammatory factor 1 (IBA1),ImmPort / TCGA Immune Landscape
+CD14,Myeloid & Macrophage,Monocyte LPS co-receptor,ImmPort / TCGA Immune Landscape
+CD163,Myeloid & Macrophage,M2-like scavenger receptor marker,ImmPort / TCGA Immune Landscape
+CD68,Myeloid & Macrophage,Pan-macrophage marker,ImmPort / TCGA Immune Landscape
+CSF1,Myeloid & Macrophage,Colony stimulating factor 1 (M-CSF),ImmPort / TCGA Immune Landscape
+CSF1R,Myeloid & Macrophage,Colony stimulating factor 1 receptor,ImmPort / TCGA Immune Landscape
+ITGAM,Myeloid & Macrophage,Integrin subunit alpha M (CD11b),ImmPort / TCGA Immune Landscape
+MARCO,Myeloid & Macrophage,Macrophage receptor with collagenous structure,ImmPort / TCGA Immune Landscape
+MRC1,Myeloid & Macrophage,Mannose receptor C type 1 (CD206),ImmPort / TCGA Immune Landscape
+NOS2,Myeloid & Macrophage,"Nitric oxide synthase 2 (iNOS, M1 marker)",ImmPort / TCGA Immune Landscape
+P2RY12,Myeloid & Macrophage,Purinergic receptor P2Y12 (resident microglia),ImmPort / TCGA Immune Landscape
+SIGLEC1,Myeloid & Macrophage,Sialic acid binding Ig-like lectin 1 (CD169),ImmPort / TCGA Immune Landscape
+TMEM119,Myeloid & Macrophage,Transmembrane protein 119 (resident microglia),ImmPort / TCGA Immune Landscape
+KLRC1,NK Cell,Killer cell lectin like receptor C1 (NKG2A),ImmPort / TCGA Immune Landscape
+KLRD1,NK Cell,Killer cell lectin like receptor D1 (CD94),ImmPort / TCGA Immune Landscape
+KLRK1,NK Cell,Killer cell lectin like receptor K1 (NKG2D),ImmPort / TCGA Immune Landscape
+NCAM1,NK Cell,Neural cell adhesion molecule 1 (CD56),ImmPort / TCGA Immune Landscape
+NCR1,NK Cell,Natural cytotoxicity triggering receptor 1 (NKp46),ImmPort / TCGA Immune Landscape
+NCR3,NK Cell,Natural cytotoxicity triggering receptor 3 (NKp30),ImmPort / TCGA Immune Landscape
+CD3D,T-Cell & Cytotoxicity,T-cell receptor CD3 delta chain,ImmPort / TCGA Immune Landscape
+CD3E,T-Cell & Cytotoxicity,T-cell receptor CD3 epsilon chain,ImmPort / TCGA Immune Landscape
+CD3G,T-Cell & Cytotoxicity,T-cell receptor CD3 gamma chain,ImmPort / TCGA Immune Landscape
+CD4,T-Cell & Cytotoxicity,CD4 T-helper co-receptor,ImmPort / TCGA Immune Landscape
+CD8A,T-Cell & Cytotoxicity,CD8 cytotoxic co-receptor alpha chain,ImmPort / TCGA Immune Landscape
+CD8B,T-Cell & Cytotoxicity,CD8 cytotoxic co-receptor beta chain,ImmPort / TCGA Immune Landscape
+FAS,T-Cell & Cytotoxicity,Fas cell surface death receptor,ImmPort / TCGA Immune Landscape
+FASLG,T-Cell & Cytotoxicity,Fas ligand (CD95L),ImmPort / TCGA Immune Landscape
+GNLY,T-Cell & Cytotoxicity,Granulysin,ImmPort / TCGA Immune Landscape
+GZMA,T-Cell & Cytotoxicity,Granzyme A (cytotoxic effector),ImmPort / TCGA Immune Landscape
+GZMB,T-Cell & Cytotoxicity,Granzyme B (cytotoxic effector),ImmPort / TCGA Immune Landscape
+GZMH,T-Cell & Cytotoxicity,Granzyme H (cytotoxic effector),ImmPort / TCGA Immune Landscape
+GZMK,T-Cell & Cytotoxicity,Granzyme K (cytotoxic effector),ImmPort / TCGA Immune Landscape
+IFNG,T-Cell & Cytotoxicity,Interferon gamma,ImmPort / TCGA Immune Landscape
+PRF1,T-Cell & Cytotoxicity,Perforin 1,ImmPort / TCGA Immune Landscape
+ARG1,Treg & Immunosuppression,Arginase 1 (metabolic immunosuppression),ImmPort / TCGA Immune Landscape
+ENTPD1,Treg & Immunosuppression,Ectonucleoside triphosphate diphosphohydrolase 1 (CD39),ImmPort / TCGA Immune Landscape
+FOXP3,Treg & Immunosuppression,Forkhead box P3 (Treg master regulator),ImmPort / TCGA Immune Landscape
+IKZF2,Treg & Immunosuppression,IKAROS family zinc finger 2 (Helios),ImmPort / TCGA Immune Landscape
+IL10,Treg & Immunosuppression,Interleukin 10 (anti-inflammatory cytokine),ImmPort / TCGA Immune Landscape
+IL2RA,Treg & Immunosuppression,Interleukin 2 receptor subunit alpha (CD25),ImmPort / TCGA Immune Landscape
+NT5E,Treg & Immunosuppression,5-prime-nucleotidase ecto (CD73),ImmPort / TCGA Immune Landscape
+TGFB1,Treg & Immunosuppression,Transforming growth factor beta 1,ImmPort / TCGA Immune Landscape
+TGFB2,Treg & Immunosuppression,Transforming growth factor beta 2,ImmPort / TCGA Immune Landscape
+TGFB3,Treg & Immunosuppression,Transforming growth factor beta 3,ImmPort / TCGA Immune Landscape
+VEGFA,Treg & Immunosuppression,Vascular endothelial growth factor A,ImmPort / TCGA Immune Landscape

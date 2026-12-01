@@ -1,0 +1,42 @@
+# Dependencies & build outputs
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+dashboard/dist-ssr/
+dist/
+build/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Large raw datasets & temporary/private artifacts
+data/raw/*
+!data/raw/.gitkeep
+docx_temp/
+scratch/
+full_extracted.txt
+report_plain.txt
+Capstone_Report_GBM.docx
+Capstone_Report_GBM.pdf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Logs & OS/editor files
+logs/
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

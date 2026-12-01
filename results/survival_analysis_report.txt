@@ -1,0 +1,109 @@
+================================================================================
+TCGA-GBM EXPLORATORY SURVIVAL & COX REGRESSION ANALYSIS REPORT
+================================================================================
+
+[CRITICAL NOTICE: This analysis is strictly exploratory in a small retrospective
+cohort (n=20). These results must NOT be interpreted as clinically validated
+prognostic biomarkers or evidence of clinical utility.]
+
+1. Survival Cohort Summary (n=20):
+   -----------------------------------------------------------------------------
+   Total Matched Patients:         20
+   Observed Deaths (OS = 1):       17 (85.0%)
+   Censored Cases (OS = 0):        3 (15.0%)
+   Sample Median OS Duration:      389.0 days (IQR: 304.8 - 525.5)
+   Kaplan-Meier Median Survival:   405.0 days
+   Survival Range:                 5.0 to 2126.0 days
+   -----------------------------------------------------------------------------
+
+2. Univariate Cox Proportional Hazards Regression Results:
+   - Covariates Evaluated (20 total models):
+     * 8 MRI Radiomics PCA components (MRI_PC1 ... MRI_PC8)
+     * 3 Primary Immune Axes (T-Cell, Myeloid, Checkpoints)
+     * 9 Additional Curated Immune Functional Categories
+   - Multiple Testing Adjustment: Benjamini-Hochberg False Discovery Rate (FDR).
+
+   Full Model Results (Ranked by p-value):
+   ------------------------------------------------------------------------------------------------------------
+   Feature Name                 Feature Type           HR       95% CI Lower   95% CI Upper   p-value    FDR (BH)
+   ------------------------------------------------------------------------------------------------------------
+   MRI_PC1                      MRI_Radiomics_PC       1.0486         1.0024         1.0969   3.9122e-02  7.7098e-01
+   MRI_PC3                      MRI_Radiomics_PC       0.9463         0.8901         1.0060   7.7098e-02  7.7098e-01
+   Immunosuppressive Enzymes    Immune_Category_Score  1.2921         0.8691         1.9210   2.0538e-01  9.6476e-01
+   MRI_PC6                      MRI_Radiomics_PC       1.0710         0.9588         1.1963   2.2467e-01  9.6476e-01
+   MRI_PC5                      MRI_Radiomics_PC       0.9624         0.9003         1.0287   2.5948e-01  9.6476e-01
+   Myeloid & Macrophage         Immune_Category_Score  0.7659         0.4520         1.2977   3.2152e-01  9.6476e-01
+   Antigen Presentation         Immune_Category_Score  0.7197         0.3636         1.4247   3.4518e-01  9.6476e-01
+   Checkpoints & Co-inhibition  Immune_Category_Score  1.3037         0.6874         2.4724   4.1674e-01  9.6476e-01
+   MRI_PC7                      MRI_Radiomics_PC       1.0308         0.9458         1.1234   4.8962e-01  9.6476e-01
+   MRI_PC2                      MRI_Radiomics_PC       1.0170         0.9671         1.0696   5.1145e-01  9.6476e-01
+   Co-stimulatory Pathways      Immune_Category_Score  1.2168         0.6521         2.2702   5.3756e-01  9.6476e-01
+   Treg & Immunosuppression     Immune_Category_Score  0.8539         0.3876         1.8808   6.9497e-01  9.6476e-01
+   Dendritic Cell               Immune_Category_Score  0.8913         0.4185         1.8981   7.6544e-01  9.6476e-01
+   Chemokines & Trafficking     Immune_Category_Score  1.0557         0.6568         1.6970   8.2281e-01  9.6476e-01
+   Cytokines & Interferon       Immune_Category_Score  1.0764         0.5101         2.2712   8.4680e-01  9.6476e-01
+   T-Cell & Cytotoxicity        Immune_Category_Score  1.0332         0.6722         1.5882   8.8154e-01  9.6476e-01
+   NK Cell                      Immune_Category_Score  1.0635         0.4630         2.4425   8.8470e-01  9.6476e-01
+   MRI_PC8                      MRI_Radiomics_PC       1.0077         0.8918         1.1388   9.0169e-01  9.6476e-01
+   MRI_PC4                      MRI_Radiomics_PC       0.9979         0.9449         1.0538   9.3887e-01  9.6476e-01
+   B-Cell & Plasma Cell         Immune_Category_Score  1.0145         0.5349         1.9243   9.6476e-01  9.6476e-01
+   ------------------------------------------------------------------------------------------------------------
+
+3. Key Cox Findings & FDR Interpretation:
+   - MRI_PC1 demonstrated the only nominally significant unadjusted association with survival
+     (HR = 1.0486, 95% CI: [1.0024, 1.0969], p = 0.0391).
+     * High values of MRI_PC1 (capturing gross tumor texture coarseness and size-zone heterogeneity)
+       are associated with modestly increased hazard of death.
+   - MRI_PC3 trended toward significance (HR = 0.9463, 95% CI: [0.8901, 1.0060], p = 0.0771).
+   - None of the continuous transcriptomic immune category scores achieved nominal significance (p > 0.20).
+     * Immunosuppressive Enzymes: HR = 1.2921, 95% CI: [0.8691, 1.9210], p = 0.2054
+     * Myeloid & Macrophage:      HR = 0.7659, 95% CI: [0.4520, 1.2977], p = 0.3215
+     * Checkpoints & Co-inhib:    HR = 1.3037, 95% CI: [0.6874, 2.4724], p = 0.4167
+     * T-Cell & Cytotoxicity:     HR = 1.0332, 95% CI: [0.6722, 1.5882], p = 0.8815
+   - Multiple Comparison Reality: After Benjamini-Hochberg FDR correction across the 20 tests,
+     NO feature achieves statistical significance (all FDR q-values >= 0.7710).
+     * This confirms that isolated unadjusted p-values (< 0.05) cannot be claimed as reliable predictors.
+
+4. Kaplan-Meier Survival Analysis Across Exploratory Immune Clusters:
+   - Exploratory Clustering Definition: Agglomerative hierarchical clustering (Ward's linkage)
+     on 12 standardized immune category profiles (k = 3).
+   - Cluster Performance Breakdown:
+     * Cluster 1: Low Infiltration (Cold/Desert):
+       - Patient Count: 4 (Deaths: 3, Censored: 1)
+       - Estimated Median OS: 232.0 days
+       - Patient Barcodes: ['TCGA-14-1825', 'TCGA-06-0238', 'TCGA-06-5417', 'TCGA-19-2624']
+     * Cluster 2: Myeloid-Dominant / Moderate:
+       - Patient Count: 12 (Deaths: 11, Censored: 1)
+       - Estimated Median OS: 384.0 days
+       - Patient Barcodes: ['TCGA-06-0158', 'TCGA-76-4932', 'TCGA-06-0190', 'TCGA-19-5960', 'TCGA-06-0646', 'TCGA-06-0130', 'TCGA-12-3650', 'TCGA-06-0184', 'TCGA-06-0187', 'TCGA-06-5413', 'TCGA-06-0644', 'TCGA-06-5408']
+     * Cluster 3: High Infiltration & Checkpoints:
+       - Patient Count: 4 (Deaths: 3, Censored: 1)
+       - Estimated Median OS: 448.0 days
+       - Patient Barcodes: ['TCGA-02-0047', 'TCGA-12-0616', 'TCGA-06-2570', 'TCGA-06-0138']
+   - Multivariate Log-Rank Test:
+     * Test Statistic (Chi-Square): 4.8974 (df = 2)
+     * p-value: 0.0864 (NOT statistically significant at alpha = 0.05)
+   - Biological Observations:
+     * Cluster 1 (Cold / Low Infiltration) shows the shortest median survival (232.0 days)
+       compared to Cluster 2 (384.0 days) and Cluster 3 (448.0 days).
+     * Although this separation reflects a biologically interesting trend (cold phenotype having shorter survival),
+       the omnibus log-rank test (p = 0.0864) does not reach significance at alpha = 0.05,
+       confirming that cluster survival differences cannot be statistically confirmed in n=20.
+
+5. Methodological Constraints & Sample Size Limitations (n=20 Cohort):
+   - Extreme Statistical Underpowering: Survival modeling on 20 patients (17 events) has very
+     limited statistical power to detect modest effect sizes or survive multi-testing corrections.
+   - Wide Confidence Intervals: The 95% hazard ratio intervals are wide, indicating substantial
+     estimation uncertainty.
+   - Non-Validation Warning: Neither the immune clusters nor the MRI PCs should be described
+     as clinically validated prognosticators. They represent exploratory patterns requiring
+     prospective evaluation in larger multicenter cohorts.
+   - No Deep Learning Modeling: Training complex multi-task neural networks on 17 events would
+     suffer catastrophic overfitting. Dimensionality reduction and non-parametric exploratory
+     methods remain the only scientifically justifiable approaches for this cohort size.
+
+6. Generated Output Files:
+   - Cox Results CSV: data/processed/survival_cox_results.csv
+   - Kaplan-Meier Plot: results/figures/immune_cluster_kaplan_meier.png
+   - Detailed Analytical Report: results/survival_analysis_report.txt
+================================================================================

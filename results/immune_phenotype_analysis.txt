@@ -1,0 +1,73 @@
+================================================================================
+EXPLORATORY IMMUNE PHENOTYPE ANALYSIS REPORT
+================================================================================
+
+1. Dataset & Cohort Overview:
+   - Cohort Size: 20 matched TCGA-GBM patients
+   - Modality: HiSeqV2 RNA-seq log2(RSEM + 1) normalized transcriptomic profiles
+   - Number of Immune Categories Analyzed: 12 categories (124 total genes)
+
+2. Statistics for Three Main Biological Immune Axes:
+   -----------------------------------------------------------------------------
+   Axis                           Mean     Std      Median   Min      Max
+   -----------------------------------------------------------------------------
+   T-Cell & Cytotoxicity          4.2360   1.3676   4.0581   1.8826   7.7021
+   Myeloid & Macrophage           9.0055   1.0681   9.1489   7.1468  10.8186
+   Checkpoints & Co-inhibition    5.1235   0.8004   4.9575   4.1053   7.5350
+   -----------------------------------------------------------------------------
+   * Key Biological Observation: In glioblastoma, the Myeloid & Macrophage axis
+     exhibits markedly higher baseline expression (mean = 9.01) compared to T-Cell
+     Cytotoxicity (mean = 4.24), demonstrating that tumor-associated macrophages
+     and microglia represent the dominant immune component in this cohort.
+
+3. Correlation Analysis Findings:
+   - High Co-regulation:
+     * T-Cell & Cytotoxicity strongly correlates with Chemokines & Trafficking (r = 0.919),
+       Co-stimulatory Pathways (r = 0.915), and Checkpoints & Co-inhibition (r = 0.909).
+     * Myeloid & Macrophage strongly correlates with Treg & Immunosuppression (r = 0.898)
+       and Antigen Presentation (r = 0.823).
+   - Distinct Variation:
+     * Natural Killer (NK) Cell signature shows low/orthogonal correlation with both
+       T-Cell Cytotoxicity (r = 0.232) and Myeloid infiltration (r = 0.009).
+
+4. Exploratory Hierarchical Clustering:
+   - Method: Agglomerative Hierarchical Clustering using Ward's minimum variance criterion
+     on standardized (Z-scored) immune category profiles (Euclidean metric).
+   - Cophenetic Correlation Coefficient: 0.6335
+   - Silhouette Analysis across candidate k values:
+       k=2: Silhouette Score = 0.3473 (Cluster distribution: {1: 4, 2: 16})
+       k=3: Silhouette Score = 0.2919 (Cluster distribution: {1: 4, 2: 12, 3: 4})
+       k=4: Silhouette Score = 0.2565 (Cluster distribution: {1: 4, 2: 12, 3: 3, 4: 1})
+       k=5: Silhouette Score = 0.1989 (Cluster distribution: {1: 4, 2: 4, 3: 8, 4: 3, 5: 1})
+
+   - Selected Cluster Number: k = 3
+   - Justification:
+     * While k=2 achieves a slightly higher mathematical silhouette (0.3473 vs 0.2919),
+       k=3 reveals clinically and biologically distinct multi-axis gradients:
+       - Cluster 1 (n=4): Low overall immune infiltration (Cold / Desert-like).
+       - Cluster 2 (n=12): Myeloid-predominant with moderate cytotoxic activity.
+       - Cluster 3 (n=4): High multi-lineage immune infiltration with elevated checkpoints.
+   - Cluster Patient Assignments (k=3):
+     * Cluster 1 (n=4): ['TCGA-06-5417', 'TCGA-14-1825', 'TCGA-19-2624', 'TCGA-19-5960']
+       [Means: T-Cell = 2.75, Myeloid = 7.57, Checkpoints = 4.55]
+     * Cluster 2 (n=12): ['TCGA-02-0047', 'TCGA-06-0138', 'TCGA-06-0158', 'TCGA-06-0184', 'TCGA-06-0187', 'TCGA-06-0238', 'TCGA-06-0646', 'TCGA-06-2570', 'TCGA-06-5408', 'TCGA-12-0616', 'TCGA-12-3650', 'TCGA-76-4932']
+       [Means: T-Cell = 4.12, Myeloid = 9.04, Checkpoints = 4.94]
+     * Cluster 3 (n=4): ['TCGA-06-0130', 'TCGA-06-0190', 'TCGA-06-0644', 'TCGA-06-5413']
+       [Means: T-Cell = 6.06, Myeloid = 10.32, Checkpoints = 6.26]
+
+5. Critical Statistical & Biological Limitations (n=20 Cohort):
+   - Sample Size Constraint: With only 20 patients, cluster boundaries are sensitive
+     to individual patient profiles and must be treated as exploratory data analysis (EDA).
+   - Non-Validation: These clusters represent exploratory data patterns and are NOT
+     claimed as clinically validated immune subtypes or definitive GBM phenotypes.
+   - Leakage Precaution: These cluster assignments should NOT be converted into a discrete
+     classification target for supervised deep learning on this tiny cohort. Instead, continuous
+     immune scores and PCA embeddings should be preserved for multimodal association.
+
+6. Generated Output Files:
+   - Scores Matrix: data/processed/immune_category_scores.csv
+   - Expression Heatmap: results/figures/immune_category_heatmap.png
+   - Correlation Heatmap: results/figures/immune_category_correlation.png
+   - Patient Clustering Map: results/figures/immune_patient_clustering.png
+   - Analysis Report: results/immune_phenotype_analysis.txt
+================================================================================
